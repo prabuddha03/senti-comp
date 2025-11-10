@@ -1,0 +1,140 @@
+# GitHub Deployment Guide
+
+## ✅ Files that WILL be pushed to GitHub:
+
+### Core Application Files:
+- app.py (Streamlit web application)
+- train.py (LSTM training script)
+- train_naive_bayes.py (Naive Bayes training script)
+- train_huggingface.py (Hugging Face training script)
+- compare_models.py (Model comparison script)
+- predict.py (CLI inference tool)
+- check_overfitting.py (Overfitting diagnostic tool)
+
+### Configuration Files:
+- requirements.txt (Python dependencies)
+- requirements-render.txt (if created, for Render deployment)
+- render.yaml (if created, for Render deployment)
+- train_all.sh (Convenience training script)
+- .gitignore (Git ignore rules)
+
+### Helper Files:
+- hface.py (Simple HuggingFace demo)
+- lstm_example.py (LSTM example)
+- GITHUB_DEPLOY.txt (This file)
+
+## ❌ Files that will NOT be pushed (excluded by .gitignore):
+
+### Documentation (All .md files):
+- README.md
+- QUICKSTART.md
+- PROJECT_SUMMARY.md
+- EXAMPLES.md
+- GETTING_STARTED.md
+- OVERFITTING_FIX.md
+
+### Models (Large files):
+- models/*.keras
+- models/*.pkl
+- models/huggingface_sentiment/
+- All trained model files
+
+### Results and Outputs:
+- results/ (all comparison charts and metrics)
+- *.png, *.jpg (visualizations)
+- *.csv (result files)
+- *.log (log files)
+
+### Development Environment:
+- lstm-env/ (virtual environment)
+- __pycache__/ (Python cache)
+- .vscode/, .idea/ (IDE settings)
+- .DS_Store (macOS files)
+
+## 📋 Steps to Push to GitHub:
+
+1. Initialize git repository (if not done):
+   git init
+
+2. Add all files (respecting .gitignore):
+   git add .
+
+3. Check what will be committed:
+   git status
+
+4. Commit your changes:
+   git commit -m "Initial commit: Sentiment analysis comparison project"
+
+5. Add remote repository:
+   git remote add origin <your-github-repo-url>
+
+6. Push to GitHub:
+   git push -u origin main
+
+## ⚠️ Important Notes:
+
+1. Models are NOT included - users must train locally
+   - Run: python train_naive_bayes.py
+   - Run: python train.py
+   - Run: python train_huggingface.py
+
+2. Create a README for GitHub users:
+   You may want to create a simple README.md for GitHub that explains:
+   - What the project does
+   - How to install dependencies
+   - How to train models
+   - How to run the app
+
+3. Model files are large (300-500 MB):
+   - Train locally
+   - Or use Git LFS if you want to include them
+   - Or store on cloud (S3, Google Drive) and download
+
+4. For Render deployment:
+   - Models must be in the repository OR
+   - Download them during build process OR
+   - Use a model hosting service
+
+## 📝 Recommended GitHub README (minimal):
+
+```markdown
+# Sentiment Analysis Model Comparison
+
+Compare three sentiment analysis approaches: Naive Bayes, LSTM, and Hugging Face Transformers.
+
+## Installation
+
+```bash
+pip install -r requirements.txt
+```
+
+## Train Models
+
+```bash
+python train_naive_bayes.py
+python train.py
+python train_huggingface.py
+```
+
+## Run Web App
+
+```bash
+streamlit run app.py
+```
+
+## Compare Models
+
+```bash
+python compare_models.py
+```
+```
+
+## 🔄 To Include Documentation:
+
+If you want to include .md files, remove this line from .gitignore:
+   *.md
+
+Then add them back:
+   git add *.md
+   git commit -m "Add documentation"
+
